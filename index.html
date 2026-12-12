@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cron to systemd Timer Converter</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Cron → systemd Timer Converter</h1>
+  <p class="sub">Paste a crontab. Get <code>.timer</code> + <code>.service</code> units, pitfalls, and a migration checklist. Runs fully offline.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <label for="crontab">Crontab input</label>
+    <textarea id="crontab" spellcheck="false" rows="14"># nightly backup
+30 2 * * * /usr/local/bin/backup.sh --full
+
+# every 15 minutes
+*/15 * * * * /usr/bin/collect-metrics
+
+# weekdays at 09:00
+0 9 * * 1-5 /usr/bin/report
+
+# monthly on the 1st at midnight
+0 0 1 * * /usr/bin/rotate-logs
+
+# reboot
+@reboot /usr/bin/warm-cache</textarea>
+    <div class="row">
+      <button id="convert" type="button">Convert</button>
+      <button id="example" type="button" class="ghost">Load example</button>
+      <button id="clear" type="button" class="ghost">Clear</button>
+    </div>
+  </section>
+
+  <section class="panel" id="output-panel" hidden>
+    <h2>Units</h2>
+    <div id="units"></div>
+    <h2>Pitfalls</h2>
+    <ul id="pitfalls" class="pitfalls"></ul>
+    <h2>Migration checklist</h2>
+    <ol id="checklist" class="checklist"></ol>
+  </section>
+
+  <section class="panel" id="error-panel" hidden>
+    <h2>Problems</h2>
+    <ul id="errors" class="errors"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Pure client-side. No network. Unit files are copyable text — no zip.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
