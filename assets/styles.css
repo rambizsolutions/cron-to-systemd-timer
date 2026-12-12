@@ -1,0 +1,89 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --ink: #e6e8ee;
+  --muted: #9aa3b2;
+  --accent: #6ea8fe;
+  --warn: #f0b429;
+  --err: #ff6b6b;
+  --ok: #4ade80;
+  --border: #262b36;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+header, main, footer { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 32px; }
+h1 { margin: 0 0 6px; font-size: 1.6rem; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+label { display: block; font-weight: 600; margin-bottom: 8px; }
+textarea {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 13px;
+  background: #0b0d11;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  resize: vertical;
+}
+.row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+button {
+  font: inherit;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #06101f;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.ghost { background: transparent; color: var(--accent); }
+button:hover { filter: brightness(1.1); }
+h2 { font-size: 1.05rem; margin: 18px 0 8px; }
+h2:first-child { margin-top: 0; }
+.unit {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.unit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #10131a;
+  border-bottom: 1px solid var(--border);
+}
+.unit-head .name { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+.unit-head button { padding: 4px 10px; font-size: 12px; }
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: #0b0d11;
+  color: #d6dbe6;
+}
+.pitfalls li { color: var(--warn); margin-bottom: 6px; }
+.checklist li { margin-bottom: 6px; }
+.errors li { color: var(--err); margin-bottom: 6px; }
+code { font-family: var(--mono); background: #0b0d11; padding: 1px 5px; border-radius: 4px; }
+footer { color: var(--muted); font-size: 13px; padding-bottom: 40px; }
